@@ -22,6 +22,7 @@
     </button>
     <div class="top-actions">
       <div class="star-total" title="כל הכוכבים שאספתם">⭐ <span id="starTotal">0</span></div>
+      <button id="shareBtn" class="icon-btn" title="שלח לחבר">📤</button>
       <button id="muteBtn" class="icon-btn" title="צליל">🔊</button>
     </div>
   </header>
@@ -29,7 +30,8 @@
   <main id="app"></main>
 
   <footer class="site-footer">
-    <span class="ltr">TgSofts</span> · <a class="ltr" href="tel:0525914007">0525914007</a>
+    <span class="ltr">TgSofts - tziongvili@gmail.com</span> · <a class="ltr" href="tel:0525914007">0525914007</a>
+    <a class="ltr" href="https://tgsofts.github.io/newton/" target="_blank" rel="noopener" style="opacity: 0.75; text-decoration: none; border-bottom: 1px dotted currentColor;"> newton </a>
   </footer>
 
   <canvas id="fx"></canvas>
@@ -52,5 +54,24 @@
     App.start();
     document.querySelector('.brand-bolt').textContent = MASCOT.icon;
   </script>
+    <script>
+    document.getElementById('shareBtn')?.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Gandalf3 – לומדים אנגלית בכיף',
+        text: 'היי! בוא לתרגל איתי תיאוריה בחינם ובכיף באפליקציית',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {}
+      } else {
+        const whatsappUrl = `https://wa.me{encodeURIComponent(shareData.text + ' ' + shareData.url)}`;
+        window.open(whatsappUrl, '_blank');
+      }
+    });
+  </script>
+
 </body>
 </html>
